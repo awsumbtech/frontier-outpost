@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Standing rules
 
-Canonical copy: awsumbtech/ai-context, `rules/standing-rules.md` (updated 2026-11-27).
+Canonical copy: Brian's private standing-rules doc (updated 2026-11-27).
 
 - Every code change ships via a branch and pull request. PR Verifier must PASS before merge. Do not push straight to main.
 - Proof of a done change: version, live link, 390x844 screenshot, PR or commit link, and a confidence level.
