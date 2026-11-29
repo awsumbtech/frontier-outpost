@@ -8,3 +8,6 @@ Thumbs.db
 # Playwright screenshots (but allow game assets)
 *.png
 !public/environments/*.png
+
+# Claude Code local settings (do not commit)
+.claude/settings.local.json

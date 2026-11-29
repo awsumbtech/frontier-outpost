@@ -1,7 +1,7 @@
 ---
 name: explorer
 description: Researches codebase structure, finds patterns, analyzes architecture. Use for discovery tasks, understanding code, finding all instances of a pattern, or mapping dependencies.
-tools: Read, Grep, Glob, Bash, LS
+tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
 

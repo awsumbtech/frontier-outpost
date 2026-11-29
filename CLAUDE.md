@@ -6,6 +6,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Frontier Outpost** is a browser-based sci-fi RPG built with React (Vite). It features pause-and-plan auto-combat, squad management, deep gear/skill systems, a 20-mission story campaign across 5 chapters, and a consumable stim system. No backend — all game logic runs client-side.
 
+## Standing rules
+
+Canonical copy: Brian's private standing-rules doc (updated 2026-11-27).
+
+- Every code change ships via a branch and pull request. PR Verifier must PASS before merge. Do not push straight to main.
+- Proof of a done change: version, live link, 390x844 screenshot, PR or commit link, and a confidence level.
+- For games and apps, the Object gate applies to runtime code. Art is real image files, never code-drawn. Brian's look after PASS is feedback, not a gate.
+- Asks go to the Chief of Staff queue as one recommendation and one yes/no. Money, sends, deletes, Cloudflare/Access changes, and new features need Brian's yes.
+
 ## Current State
 
 The project is **fully decomposed** from the original monolith into a clean React + Vite architecture. The original `MonolithApp.jsx` is kept at project root as a reference only — it is not imported or used.
@@ -16,7 +25,7 @@ The project is **fully decomposed** from the original monolith into a clean Reac
 - **Language:** JavaScript (JSX)
 - **Styling:** External CSS (`src/styles/global.css`), Rajdhani + Share Tech Mono fonts
 - **State:** React useState/useEffect + custom hooks, persistent storage via `window.storage`
-- **Testing:** Vitest + @testing-library/react + jsdom (86 tests)
+- **Testing:** Vitest + @testing-library/react + jsdom (159 test cases)
 - **No backend.** All game logic runs client-side.
 
 ## Commands
@@ -58,7 +67,7 @@ src/
 **Every change must leave the project in a BETTER state than you found it. Never trade one fix for new breakage.**
 
 Before touching ANY code:
-1. **Define success criteria** — What does "done" look like? Get explicit confirmation from the user.
+1. **Define success criteria** — What does "done" look like? If the task or PR brief does not already have criteria, write your own in the PR notes and proceed. Ask only via the Chief of Staff queue, and only for items that need Brian's yes.
 2. **Map the blast radius** — What else depends on the code you're changing? Use the `explorer` agent if unsure.
 3. **Capture baseline** — Run `npm run build` (and tests when available) BEFORE changes. Record what passes/fails.
 4. **Make the change** — Minimal, focused, scoped to the task.
@@ -74,7 +83,7 @@ These apply to EVERY task, no exceptions:
 - **No net-new failures**: If the build passed before, it must pass after. If you break one thing fixing another, you're not done.
 - **No silent side effects**: If your change touches shared code (engine functions, data files, hooks), check all consumers.
 - **No tunnel vision**: Test the happy path AND edge cases. Before reporting "done", ask: "What would break if this ran with real player data?"
-- **Confirm, don't assume**: If success criteria are ambiguous, ASK before implementing.
+- **Don't assume silently**: If success criteria are ambiguous, derive them from the brief, record them in the PR notes, and proceed. Ask only via the Chief of Staff queue, and only if blocking.
 
 ## Project-Specific Rules
 
@@ -85,7 +94,8 @@ These apply to EVERY task, no exceptions:
 5. **Components are thin.** Components render UI and dispatch actions. Game logic lives in engine or hooks.
 6. **Test combat math.** Any change to combat calculations must be verified with a before/after comparison on at least one scenario.
 7. **Preserve save compatibility.** New fields in game state must have defaults so old saves don't crash. Use `game.field || defaultValue` patterns.
-8. **No visual regressions.** After any UI change, verify the app renders correctly on both the Mission tab (during combat) and Squad tab (operative detail).
+8. **No visual regressions.** After any UI change, verify the app with 390x844 screenshots of both the Mission tab (during combat) and the Squad tab (operative detail).
+9. **Art is real image files.** Game visuals are real image files that objects load from data, never code-drawn shapes or recolors. Opacity fades of real art are allowed. White flashes and recolors stay banned.
 
 ## Agent Routing
 

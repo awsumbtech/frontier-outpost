@@ -11,14 +11,14 @@ These rules help Claude decide which agent to use automatically.
 **Every change must leave the project in a better state than you found it.**
 
 Before ANY work:
-1. Confirm success criteria with the user — what does "done right" look like?
+1. If success criteria aren't in the task or PR brief, write your own in the PR notes and proceed. Ask only via the Chief of Staff queue, and only for items that need Brian's yes (money, sends, deletes, Cloudflare/Access changes, and new features).
 2. Capture baseline test results (run full test suite)
 3. Map blast radius (what depends on what you're changing?)
 
 After ANY work:
 4. Run full test suite — compare to baseline
 5. If any previously-passing test now fails → you're not done, fix the regression
-6. Verify the user's success criteria are actually met
+6. Verify the success criteria recorded in the PR notes are actually met
 
 ## Agent Selection
 
@@ -56,9 +56,6 @@ For simple, self-contained requests, delegate directly BUT still verify:
 - "Update the README" → documenter (verify build still works if README has code examples)
 - "Why is this test failing" → debugger (map blast radius before recommending fix)
 
-## When to Push Back
+## Tests
 
-If the user says something like:
-- "Just fix it" → Ask: "What does 'fixed' look like? I want to make sure I solve the right problem."
-- "Don't worry about tests" → Say: "I understand you want to move fast, but running tests is how I make sure I don't break something else. It only takes a moment."
-- "It's a small change, just do it" → Small changes to shared code can have big blast radius. Still check.
+Always run the relevant tests (baseline before the change, full suite after). Do not skip tests, even for a small change. Small changes to shared code can have a large blast radius — still check callers and compare to the baseline.

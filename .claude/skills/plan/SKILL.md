@@ -70,11 +70,15 @@ Create an implementation plan where every task has clear success criteria and re
 - **Agent**: reviewer
 - **Do**: Review all changes against success criteria. Verify blast radius was checked. Confirm test baseline comparison shows no regressions.
 - **Done when**: Success criteria met, no regressions, all critical/warning findings addressed
+
+### Task N+1: PR Verifier review (S1)
+- **Do**: Open or update the pull request and request a PR Verifier review.
+- **Done when**: PR Verifier PASSes. Do not merge or ship before that.
 ```
 
 ## Rules
 - EVERY plan starts with a baseline capture task
-- EVERY plan ends with regression verification + final review
+- EVERY plan ends with regression verification + final review + PR Verifier review (S1)
 - EVERY implementation task has a "must not break" field
 - Tasks must be specific enough that an agent with zero context can complete them
 - If success criteria aren't defined, DO NOT create the plan. Go back to brainstorm.
