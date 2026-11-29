@@ -9,15 +9,16 @@ Systematic bug investigation — no guessing, no band-aids, no fixing one thing 
 
 ## Process
 
-1. **Capture symptoms**: Ask the user (or read from context):
+1. **Capture symptoms**: Read from context (and the brief or existing reports):
    - What's the expected behavior?
    - What's the actual behavior?
    - When did it start? What changed recently?
    - Can you reproduce it reliably?
+   Ask via the Chief of Staff queue only if a missing fact is blocking.
 
-2. **Define success criteria**: Confirm with the user:
-   - "Success = {expected behavior works} AND {everything else still works}. Correct?"
-   - If the user just says "fix it" → push back: "I want to make sure my fix doesn't break something else. What specifically should work when this is resolved?"
+2. **Define success criteria**: Derive them from the brief or context and record them in the PR notes:
+   - Success = {expected behavior works} AND {everything else still works}.
+   - If the brief only says "fix it", still write those criteria down and proceed. Do not stall for a confirmation round-trip.
 
 3. **Capture baseline**: Run the full test suite NOW, before any investigation changes anything. Record pass/fail counts.
 

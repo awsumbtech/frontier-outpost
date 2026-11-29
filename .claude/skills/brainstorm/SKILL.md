@@ -11,21 +11,14 @@ Before writing any code, clarify what we're building AND how we'll know it's don
 
 1. **Understand the request**: Read the user's description carefully
 2. **Explore context**: Use the `explorer` agent to check relevant existing code, current test status, and what might be affected
-3. **Define success criteria** (MANDATORY — do not skip):
-   Ask the user explicitly:
-   - "What does success look like for this? How will you know it's working correctly?"
-   - "What should NOT change? Are there existing behaviors we need to preserve?"
-   - "What's the worst thing that could go wrong if this is implemented poorly?"
-   Document the answers. These become the acceptance criteria for the plan.
-4. **Ask clarifying questions**: One at a time, prefer multiple choice when possible
-   - Expected behavior (happy path)
-   - Edge cases and error handling expectations
-   - Constraints (performance, compatibility, security)
+3. **Define success criteria** (do not skip):
+   If the brief or task already has criteria, use those. Otherwise derive them from the brief, record them in the PR notes or design doc, and proceed. Ask at most one yes/no, via the Chief of Staff queue, and only for new features (or other items that need Brian's yes).
+4. **Note remaining ambiguities** in the PR notes or design doc. Do not run a multi-round Q&A or option menus.
 5. **Map the blast radius**: What existing code, features, or tests will be affected?
    - Use the `explorer` agent to trace dependencies
    - Identify what currently works that MUST continue working
-6. **Propose 2-3 approaches**: With trade-offs for each, including risk to existing functionality
-7. **Get approval**: Present the chosen approach in sections, confirm each
+6. **Recommend one approach**, including risk to existing functionality. Do not propose 2-3 approaches or confirm each section.
+7. Record the recommended approach in the design doc and proceed. Ask at most one yes/no to the Chief of Staff, and only for new features.
 8. **Save design doc**: Write to `docs/plans/YYYY-MM-DD-{topic}-design.md` including:
    - Success criteria (from step 3)
    - Blast radius analysis (from step 5)
@@ -50,8 +43,7 @@ Before writing any code, clarify what we're building AND how we'll know it's don
 ```
 
 ## Rules
-- **NEVER proceed without defined success criteria**. If the user says "just do it" without defining what success looks like, push back: "I want to make sure I deliver what you actually need. What does 'done right' look like for you?"
+- If success criteria are not already in the brief, write them down in the PR notes or design doc and proceed. Do not stall for a confirmation round-trip.
 - YAGNI — cut anything that isn't needed right now
-- One question at a time — don't overwhelm
-- If the task is truly trivial (< 10 lines of change), abbreviate but still confirm: "So success = {X} and nothing else should change, correct?"
+- Recommend one approach. Do not present option menus or 2-3 approaches.
 - The ONLY next step after brainstorm is `/plan`. Do not invoke implementation skills.

@@ -1,7 +1,7 @@
 ---
 name: tester
 description: Writes and runs tests. Use for adding test coverage, writing unit/integration/e2e tests, and validating implementations. Follows TDD when appropriate.
-tools: Read, Write, Edit, Grep, Glob, Bash, LS
+tools: Read, Write, Edit, Grep, Glob, Bash
 model: sonnet
 ---
 

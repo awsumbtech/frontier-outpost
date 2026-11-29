@@ -11,8 +11,7 @@ Run through the implementation plan with continuous regression monitoring.
 
 ### Startup
 1. **Load the plan**: Read the most recent plan from `docs/plans/` or use the current conversation
-2. **Verify success criteria exist**: If the plan has no success criteria section, STOP. Say: "This plan doesn't have success criteria defined. Let's fix that before executing." Go back to brainstorm or ask the user.
-3. **Confirm with user**: "I'm about to execute {plan name} with {N} tasks. Success criteria: {list them}. Proceed?"
+2. **Derive success criteria**: If the plan has no success criteria section, derive them from the approved brief, write them in the PR notes, and proceed. Do not stop for a "Proceed?" confirmation on already-approved work.
 
 ### Task 0: Baseline (MANDATORY — never skip)
 4. **Run full test suite**: Record exact pass/fail/skip counts. Record any build warnings or lint errors.
@@ -33,7 +32,7 @@ Run through the implementation plan with continuous regression monitoring.
    - Does the task's "done when" criteria pass?
    - ✅ All good → mark done, continue
    - ❌ New regressions → report to user: "Task {N} introduced regressions: {list}. The agent needs to fix these before we continue."
-   - ⚠️ Task criteria not met but no regressions → ask user: retry, adjust criteria, or skip?
+   - ⚠️ Task criteria not met but no regressions → recommend one next step in the PR notes (retry the task, or adjust the criteria if the brief was wrong). Do not present an option menu.
 
 ### After All Implementation Tasks
 10. **Full regression check**: Dispatch `tester` agent to run complete test suite and compare to baseline
@@ -43,8 +42,11 @@ Run through the implementation plan with continuous regression monitoring.
     - Baseline vs final test results
     - Blast radius analysis
 
+### PR Verifier
+12. **PR Verifier review (S1)**: Open or update the pull request, then request a PR Verifier review. Do not merge or ship until it PASSes.
+
 ### Summary
-12. **Present results**:
+13. **Present results**:
 ```
 ## Execution Summary
 
@@ -80,6 +82,6 @@ Run through the implementation plan with continuous regression monitoring.
 ## Rules
 - NEVER skip the baseline capture
 - NEVER proceed past a task that introduced regressions
-- NEVER skip the final review
+- NEVER skip the final review, including PR Verifier review (S1)
 - NEVER report success without comparing final test results to baseline
 - If an agent reports "done" but didn't mention test results, that's not done — run the tests yourself

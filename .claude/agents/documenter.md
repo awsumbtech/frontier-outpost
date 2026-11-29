@@ -1,7 +1,7 @@
 ---
 name: documenter
 description: Writes documentation, READMEs, comments, and technical docs. Use for creating or updating project documentation, API docs, architecture docs, and inline comments.
-tools: Read, Write, Edit, Grep, Glob, LS
+tools: Read, Write, Edit, Grep, Glob
 model: sonnet
 ---
 

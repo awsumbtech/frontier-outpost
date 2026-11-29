@@ -37,3 +37,4 @@ If the gate fails:
 - "I only changed one file so I don't need to run all tests" is NEVER acceptable
 - A task is not done until the gate passes
 - If there's no test suite, say so explicitly and recommend manual verification steps
+- After the last task, the change still needs a PR Verifier review (S1) before it ships
